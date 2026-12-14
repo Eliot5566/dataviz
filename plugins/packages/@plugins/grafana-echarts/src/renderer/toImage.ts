@@ -123,7 +123,7 @@ export async function toImage(view: HTMLElement, theme: GrafanaTheme2, message?:
   // allow, for example in a label of a data source, and the image does not decode with one. It also keeps lone
   // surrogates, and `encodeURIComponent` throws for one.
   // https://developer.mozilla.org/en-US/docs/Web/API/XMLSerializer https://www.w3.org/TR/xml/#charsets
-  const xhtml = toXmlText(new XMLSerializer().serializeToString(html));
+  const xhtml = new XMLSerializer().serializeToString(html).replace(XML_ILLEGAL, '');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" style="font-size:${rootFontSize}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
   const image = new Image();
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
